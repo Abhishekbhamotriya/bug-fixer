@@ -6,6 +6,10 @@ var app = builder.Build();
 
 var http = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
 
+var token = builder.Configuration["BugWebhookToken"];
+if (!string.IsNullOrEmpty(token))
+    http.DefaultRequestHeaders.Add("X-Bug-Token", token);
+
 app.Use(async (context, next) =>
 {
     try

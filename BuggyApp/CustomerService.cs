@@ -8,9 +8,9 @@
         private readonly Dictionary<int, Customer> _customers = new()
         {
             [1] = new Customer("Ravi", new Address("Indore")),
-            [2] = new Customer("Neha", null)   // address nahi hai
+            [2] = new Customer("Neha", null)   
         };
 
-        public string GetCity(int id) => _customers[id].Address!.City; // BUG
+        public string GetCity(int id) => _customers[id].Address!.City; 
     }
 }
