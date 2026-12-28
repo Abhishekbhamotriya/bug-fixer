@@ -1,4 +1,6 @@
-﻿namespace BuggyApp
+using System.Collections.Generic;
+
+namespace BuggyApp
 {
     public record Address(string City);
     public record Customer(string Name, Address? Address);
@@ -11,6 +13,6 @@
             [2] = new Customer("Neha", null)   
         };
 
-        public string GetCity(int id) => _customers[id].Address!.City; 
+        public string GetCity(int id) => _customers.GetValueOrDefault(id)?.Address?.City ?? "Unknown"; 
     }
 }
